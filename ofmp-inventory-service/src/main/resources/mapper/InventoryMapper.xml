@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ofmp.inventory.mapper.InventoryMapper">
+
+    <update id="deductInventory">
+        UPDATE t_inventory 
+        SET quantity = quantity - #{quantity},
+            update_time = NOW()
+        WHERE product_id = #{productId} 
+          AND quantity >= #{quantity}
+          AND deleted = 0
+    </update>
+
+</mapper>
